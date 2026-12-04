@@ -7,8 +7,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Jacim & Maju" />
-  <link rel="apple-touch-icon" href="./logo.png" />
-  <link rel="icon" type="image/png" href="./logo.png" />
+  <link rel="apple-touch-icon" href="./capa.jpeg" />
+  <link rel="icon" type="image/jpeg" href="./capa.jpeg" />
   <title>Jacim & Maju</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -191,7 +191,7 @@
       line-height: 1.55;
     }
 
-    /* Cartão de Reflexão Diária */
+    /* Cartão de Notas / Versículos */
     .daily-card {
       width: 100%;
       background: var(--surface);
@@ -685,7 +685,7 @@
       defaultCaption: DEFAULT_CAPTIONS[idx] || "Nosso registro."
     }));
 
-    const DAILY_NOTES = [
+    // Versículos bíblicos profundos e marcantes para casais
     const DAILY_NOTES = [
       {
         text: "As muitas águas não podem apagar este amor, nem os rios podem afogá-lo.",
@@ -696,15 +696,11 @@
         ref: "Eclesiastes 4:9-10"
       },
       {
-        text: "O amor é paciente, o amor é benigno; não arde em ciúmes, não se ufana, não se ensoberbece.",
-        ref: "1 Coríntios 13:4"
-      },
-      {
         text: "Acima de tudo, porém, revistam-se do amor, que é o elo perfeito da unidade.",
         ref: "Colossenses 3:14"
       },
       {
-        text: "Desfrute a vida com a mulher a quem você ama, todos os dias da sua vida.",
+        text: "Desfrute a vida com a pessoa a quem você ama, todos os dias da sua vida.",
         ref: "Eclesiastes 9:9"
       },
       {
@@ -712,7 +708,7 @@
         ref: "Números 6:24-26"
       },
       {
-        text: "Grandes coisas o Senhor tem feito por nós, e por isso estamos alegres.",
+        text: "Grandes coisas o Senhor has feito por nós, e por isso estamos alegres.",
         ref: "Salmos 126:3"
       }
     ];
@@ -964,7 +960,6 @@
       applyTheme(next);
     });
 
-    // Logo do aplicativo na tela inicial apontando para ./logo.png
     const appIconUrl = new URL("./capa.jpeg", window.location.href).href;
 
     const manifestObj = {
@@ -978,13 +973,13 @@
         {
           src: appIconUrl,
           sizes: "192x192",
-          type: "image/png",
+          type: "image/jpeg",
           purpose: "any maskable"
         },
         {
           src: appIconUrl,
           sizes: "512x512",
-          type: "image/png",
+          type: "image/jpeg",
           purpose: "any maskable"
         }
       ]
