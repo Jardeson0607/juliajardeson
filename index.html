@@ -7,8 +7,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Jacim & Maju" />
-  <link rel="apple-touch-icon" href="./WhatsApp%20Unknown%202026-12-04%20at%2019.48.28/WhatsApp%20Image%202026-12-04%20at%2019.46.02.jpeg" />
-  <link rel="icon" type="image/jpeg" href="./WhatsApp%20Unknown%202026-12-04%20at%2019.46.02.jpeg" />
+  <link rel="apple-touch-icon" href="./logo.png" />
+  <link rel="icon" type="image/png" href="./logo.png" />
   <title>Jacim & Maju</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -99,7 +99,7 @@
       flex-direction: column;
       min-width: 0;
       flex: 1;
-      padding-left: 12px; /* Margem extra de segurança para evitar o corte do "J" em fontes serifadas */
+      padding-left: 10px;
     }
 
     .brand-title {
@@ -155,27 +155,9 @@
       padding: 0;
     }
 
-    /* Imagem de Capa */
-    .hero-cover {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      border-radius: var(--radius);
-      overflow: hidden;
-      margin-top: 18px;
-      box-shadow: var(--shadow);
-      border: 1px solid var(--border);
-    }
-
-    .hero-cover img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
     /* Abertura */
     .hero {
-      padding: 20px 0 14px;
+      padding: 24px 0 14px;
     }
 
     .greeting-tag {
@@ -571,10 +553,6 @@
   </header>
 
   <main class="container">
-    <div class="hero-cover">
-      <img src="./capa.jpeg" alt="Capa Jardeson &amp; Maria Julia" />
-    </div>
-
     <section class="hero">
       <span class="greeting-tag">Jardeson &amp; Maria Julia</span>
       <h1>Um espaço tranquilo para guardar os nossos dias.</h1>
@@ -707,7 +685,6 @@
       defaultCaption: DEFAULT_CAPTIONS[idx] || "Nosso registro."
     }));
 
-    // Apenas livros sem nomes comuns, profundos para casais
     const DAILY_NOTES = [
       {
         text: "O amor verdadeiro é uma chama que nem as muitas águas conseguem apagar, nem os rios podem afogar.",
@@ -990,10 +967,8 @@
       applyTheme(next);
     });
 
-    const appIconUrl = new URL(
-      encodeURI(`./${FOLDER_NAME}/WhatsApp Image 2026-12-04 at 19.46.02.jpeg`),
-      window.location.href
-    ).href;
+    // Logo do aplicativo na tela inicial apontando para ./logo.png
+    const appIconUrl = new URL("./logo.png", window.location.href).href;
 
     const manifestObj = {
       name: "Jacim & Maju",
@@ -1006,13 +981,13 @@
         {
           src: appIconUrl,
           sizes: "192x192",
-          type: "image/jpeg",
+          type: "image/png",
           purpose: "any maskable"
         },
         {
           src: appIconUrl,
           sizes: "512x512",
-          type: "image/jpeg",
+          type: "image/png",
           purpose: "any maskable"
         }
       ]
