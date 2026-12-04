@@ -68,8 +68,8 @@
       width: 100%;
       max-width: 780px;
       margin: 0 auto;
-      padding-left: max(16px, env(safe-area-inset-left));
-      padding-right: max(16px, env(safe-area-inset-right));
+      padding-left: calc(22px + env(safe-area-inset-left));
+      padding-right: calc(22px + env(safe-area-inset-right));
     }
 
     /* Cabeçalho Fixo */
@@ -89,9 +89,9 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      min-height: 58px;
+      min-height: 60px;
       padding: 8px 0;
-      gap: 8px;
+      gap: 10px;
     }
 
     .brand {
@@ -99,13 +99,15 @@
       flex-direction: column;
       min-width: 0;
       flex: 1;
+      padding-left: 2px;
     }
 
     .brand-title {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.25rem;
+      font-size: 1.28rem;
       font-weight: 600;
-      line-height: 1.15;
+      line-height: 1.2;
+      letter-spacing: 0.01em;
     }
 
     .brand-date {
@@ -683,14 +685,11 @@
       defaultCaption: DEFAULT_CAPTIONS[idx] || "Nosso registro."
     }));
 
+    // Apenas livros sem nomes comuns, profundos para casais
     const DAILY_NOTES = [
       {
         text: "O amor verdadeiro é uma chama que nem as muitas águas conseguem apagar, nem os rios podem afogar.",
         ref: "Cânticos 8:6-7"
-      },
-      {
-        text: "Para onde você for, eu irei; onde você ficar, ficarei. O seu povo será o meu povo e o seu Deus será o meu Deus.",
-        ref: "Rute 1:16"
       },
       {
         text: "Um cordão de três dobras não se rompe com facilidade — quando Deus está no centro, a caminhada permanece firme.",
@@ -699,10 +698,6 @@
       {
         text: "Eu me alianço a você com justiça, retidão, lealdade, compaixão e fidelidade, para que conheçamos o cuidado do Senhor.",
         ref: "Oséias 2:19-20"
-      },
-      {
-        text: "Acima de tudo, mantenham entre vocês um amor intenso e sincero, porque o amor fortalece o perdão e a união.",
-        ref: "1 Pedro 4:8"
       },
       {
         text: "O Senhor está no meio de vocês; Ele se alegra sobre a vida de vocês e os renova no Seu amor.",
@@ -715,6 +710,14 @@
       {
         text: "Grandes coisas o Senhor tem feito por nós, e por isso o nosso coração se enche de alegria e gratidão.",
         ref: "Salmos 126:3"
+      },
+      {
+        text: "As misericórdias do Senhor se renovam a cada manhã sobre a nossa história; grande é a Sua fidelidade.",
+        ref: "Lamentações 3:22-23"
+      },
+      {
+        text: "Eu sou do meu amado e o meu amado é meu; caminhamos juntos sob o cuidado de quem nos uniu.",
+        ref: "Cantares 6:3"
       }
     ];
 
