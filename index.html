@@ -1,1 +1,1202 @@
-aa
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#F7F5F0" id="themeColorMeta" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Jacim & Maju" />
+  <title>Jacim & Maju — Nosso Diário</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #F7F5F0;
+      --surface: #FFFFFF;
+      --surface-soft: #EFECE6;
+      --text: #1F1E1C;
+      --text-muted: #6B675E;
+      --accent: #7A6348;
+      --accent-soft: rgba(122, 99, 72, 0.12);
+      --border: rgba(31, 30, 28, 0.09);
+      --shadow: 0 12px 32px rgba(31, 30, 28, 0.06);
+      --radius: 18px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #141413;
+      --surface: #1D1C1A;
+      --surface-soft: #262421;
+      --text: #F2EFE9;
+      --text-muted: #A39E93;
+      --accent: #C8AE8B;
+      --accent-soft: rgba(200, 174, 139, 0.14);
+      --border: rgba(242, 239, 233, 0.09);
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      padding-bottom: 56px;
+    }
+
+    .serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Top Bar */
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--bg) 84%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 62px;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      line-height: 1.1;
+    }
+
+    .brand-date {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-transform: capitalize;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-pill:hover {
+      border-color: var(--accent);
+    }
+
+    .btn-pill.active {
+      background: var(--accent);
+      color: #FFF;
+      border-color: var(--accent);
+    }
+
+    .btn-icon {
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      justify-content: center;
+    }
+
+    /* Hero / Greeting */
+    .hero {
+      padding: 36px 0 24px;
+    }
+
+    .greeting-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.9rem, 5vw, 2.75rem);
+      font-weight: 500;
+      line-height: 1.18;
+      margin-bottom: 12px;
+    }
+
+    .hero-sub {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      max-width: 600px;
+    }
+
+    /* Daily Reflection Card */
+    .daily-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin: 22px 0;
+      box-shadow: var(--shadow);
+    }
+
+    .daily-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      gap: 10px;
+    }
+
+    .daily-label {
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+    }
+
+    .daily-nav {
+      display: flex;
+      gap: 6px;
+    }
+
+    .daily-nav button {
+      background: var(--surface-soft);
+      border: none;
+      color: var(--text);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    .daily-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.25rem, 3.2vw, 1.55rem);
+      font-style: italic;
+      line-height: 1.45;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .daily-ref {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Timer Section */
+    .timer-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-bottom: 30px;
+      box-shadow: var(--shadow);
+    }
+
+    .timer-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .timer-title {
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .timer-since {
+      font-size: 0.8rem;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .timer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .time-box {
+      background: var(--surface-soft);
+      border-radius: 14px;
+      padding: 14px 8px;
+      text-align: center;
+    }
+
+    .time-val {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.65rem, 4.5vw, 2.25rem);
+      font-weight: 600;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .time-unit {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .next-milestone {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .next-milestone strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Section Headings */
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin: 32px 0 14px;
+    }
+
+    .section-head h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.65rem;
+      font-weight: 600;
+    }
+
+    .section-head span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Carousel */
+    .carousel-wrap {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .carousel-track {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+    }
+
+    .carousel-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .carousel-slide {
+      flex: 0 0 100%;
+      scroll-snap-align: start;
+      position: relative;
+      aspect-ratio: 16 / 10;
+      max-height: 460px;
+      background: var(--surface-soft);
+      cursor: pointer;
+    }
+
+    @media (max-width: 600px) {
+      .carousel-slide {
+        aspect-ratio: 4 / 3;
+      }
+    }
+
+    .carousel-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .carousel-caption-bar {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 28px 20px 16px;
+      background: linear-gradient(to top, rgba(15, 14, 13, 0.72), transparent);
+      color: #FFF;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+    }
+
+    .carousel-caption-text {
+      font-size: 0.9rem;
+      font-weight: 400;
+      opacity: 0.95;
+    }
+
+    .carousel-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.25);
+      background: rgba(20, 20, 19, 0.45);
+      backdrop-filter: blur(6px);
+      color: #FFF;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+      transition: background 0.2s;
+    }
+
+    .carousel-arrow:hover {
+      background: rgba(20, 20, 19, 0.75);
+    }
+
+    .carousel-arrow.prev { left: 12px; }
+    .carousel-arrow.next { right: 12px; }
+
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px;
+      background: var(--surface);
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--border);
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .dot.active {
+      width: 20px;
+      background: var(--accent);
+    }
+
+    /* Album Grid */
+    .album-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 720px) {
+      .album-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+    }
+
+    .album-item {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      aspect-ratio: 1 / 1;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: transform 0.25s ease;
+    }
+
+    .album-item:hover {
+      transform: translateY(-2px);
+    }
+
+    .album-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .album-item:hover img {
+      transform: scale(1.03);
+    }
+
+    /* Note from Jardeson to Maria Julia */
+    .letter-card {
+      margin-top: 34px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .letter-card p {
+      color: var(--text);
+      font-size: 0.96rem;
+      margin-bottom: 14px;
+    }
+
+    .letter-card p:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .letter-sign {
+      margin-top: 18px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(14, 14, 13, 0.92);
+      backdrop-filter: blur(10px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-img {
+      max-width: 100%;
+      max-height: 70vh;
+      border-radius: 12px;
+      object-fit: contain;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    }
+
+    .lightbox-controls {
+      margin-top: 16px;
+      width: 100%;
+      max-width: 520px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .note-input {
+      width: 100%;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #FFF;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      text-align: center;
+      outline: none;
+    }
+
+    .note-input::placeholder {
+      color: rgba(255,255,255,0.55);
+    }
+
+    .lightbox-nav {
+      display: flex;
+      gap: 12px;
+    }
+
+    .lb-btn {
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #FFF;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    /* Install Banner / Toast */
+    .install-hint {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-size: 0.82rem;
+      z-index: 50;
+      display: none;
+      align-items: center;
+      gap: 12px;
+      max-width: 92vw;
+    }
+
+    .install-hint.show {
+      display: flex;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-title">Jacim &amp; Maju</span>
+        <span class="brand-date" id="todayLabel"></span>
+      </div>
+
+      <div class="actions">
+        <button class="btn-pill" id="audioBtn" type="button" aria-label="Alternar áudio">
+          <span id="audioIcon">♪</span>
+          <span id="audioText">Som</span>
+        </button>
+
+        <button class="btn-pill" id="installBtn" type="button">
+          Instalar App
+        </button>
+
+        <button class="btn-pill btn-icon" id="themeBtn" type="button" aria-label="Alternar tema">
+          ◐
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="greeting-tag" id="greetingTag">Para você, Maria Julia</span>
+      <h1>Um espaço tranquilo para guardar nossos dias.</h1>
+      <p class="hero-sub">
+        Feito para você abrir quando quiser lembrar do quanto a sua companhia faz bem aos meus dias — com leveza, fé e gratidão.
+      </p>
+    </section>
+
+    <!-- Nota Diária & Reflexão de Fé -->
+    <section class="daily-card" aria-label="Reflexão do dia">
+      <div class="daily-header">
+        <span class="daily-label">Palavra &amp; Pensamento de Hoje</span>
+        <div class="daily-nav">
+          <button type="button" id="prevQuote" aria-label="Anterior">‹</button>
+          <button type="button" id="nextQuote" aria-label="Próxima">›</button>
+        </div>
+      </div>
+      <p class="daily-quote" id="dailyQuoteText"></p>
+      <div class="daily-ref" id="dailyQuoteRef"></div>
+    </section>
+
+    <!-- Cronômetro Sincronizado -->
+    <section class="timer-card" aria-label="Tempo juntos">
+      <div class="timer-top">
+        <span class="timer-title">Caminhando juntos</span>
+        <span class="timer-since">Desde 05 de outubro, às 23:56</span>
+      </div>
+
+      <div class="timer-grid">
+        <div class="time-box">
+          <span class="time-val" id="tDays">0</span>
+          <span class="time-unit">Dias</span>
+        </div>
+        <div class="time-box">
+          <span class="time-val" id="tHours">00</span>
+          <span class="time-unit">Horas</span>
+        </div>
+        <div class="time-box">
+          <span class="time-val" id="tMinutes">00</span>
+          <span class="time-unit">Minutos</span>
+        </div>
+        <div class="time-box">
+          <span class="time-val" id="tSeconds">00</span>
+          <span class="time-unit">Segundos</span>
+        </div>
+      </div>
+
+      <div class="next-milestone">
+        <span id="milestoneLabel">Próximo dia 5:</span>
+        <strong id="milestoneCountdown">Calculando...</strong>
+      </div>
+    </section>
+
+    <!-- Carrossel de Destaques -->
+    <div class="section-head">
+      <h2>Nossos momentos</h2>
+      <span>Deslize ou toque para ampliar</span>
+    </div>
+
+    <section class="carousel-wrap" aria-label="Carrossel de fotos">
+      <button class="carousel-arrow prev" type="button" id="carPrev" aria-label="Foto anterior">‹</button>
+      <button class="carousel-arrow next" type="button" id="carNext" aria-label="Próxima foto">›</button>
+
+      <div class="carousel-track" id="carouselTrack"></div>
+      <div class="carousel-dots" id="carouselDots"></div>
+    </section>
+
+    <!-- Álbum Completo -->
+    <div class="section-head">
+      <h2>Álbum</h2>
+      <span>Toque em qualquer foto para deixar uma nota</span>
+    </div>
+
+    <section class="album-grid" id="albumGrid" aria-label="Álbum de fotos"></section>
+
+    <!-- Nota Sincera -->
+    <section class="letter-card">
+      <p>
+        Maria Julia, desde aquela noite de 5 de outubro às 23:56, os dias ganharam outro ritmo. Não preciso de grandes discursos para dizer o quanto admiro quem você é, o seu cuidado com as pessoas e a paz que você traz para perto de mim.
+      </p>
+      <p>
+        Que Deus continue abençoando cada passo seu, nos dando sabedoria, paciência e muitos motivos simples para sorrir juntos todos os dias.
+      </p>
+      <div class="letter-sign">Com carinho, Jardeson.</div>
+    </section>
+  </main>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <img class="lightbox-img" id="lbImg" src="" alt="Recordação" />
+    <div class="lightbox-controls">
+      <input
+        type="text"
+        class="note-input"
+        id="lbNoteInput"
+        placeholder="Escreva uma pequena legenda para esta foto..."
+        maxlength="90"
+      />
+      <div class="lightbox-nav">
+        <button class="lb-btn" type="button" id="lbPrev">‹ Anterior</button>
+        <button class="lb-btn" type="button" id="lbClose">Fechar</button>
+        <button class="lb-btn" type="button" id="lbNext">Próxima ›</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dica de Instalação iOS / Manual -->
+  <div class="install-hint" id="installHint">
+    <span id="installHintText"></span>
+    <button class="btn-pill" type="button" id="closeHintBtn">Entendi</button>
+  </div>
+
+  <audio id="bgAudio" loop preload="none">
+    <source src="./dois-rios.mp3" type="audio/mpeg" />
+  </audio>
+
+  <script>
+    // 1. Configuração das 16 fotos exatas da pasta do repositório
+    const FOLDER_NAME = "WhatsApp Unknown 2026-12-04 at 19.48.28";
+    const PHOTO_FILES = [
+      "WhatsApp Image 2026-12-04 at 19.46.01.jpeg",
+      "WhatsApp Image 2026-12-04 at 19.46.02.jpeg",
+      "WhatsApp Image 2026-12-04 at 19.46.04 (1).jpeg",
+      "WhatsApp Image 2026-12-04 at 19.46.04 (2).jpeg",
+      "WhatsApp Image 2026-12-04 at 19.46.04 (3).jpeg",
+      "WhatsApp Image 2026-12-04 at 19.46.04.jpeg",
+      "WhatsApp Image 2026-12-04 at 19.46.05 (1).jpeg",
+      "WhatsApp Image 2026-12-04 at 19.46.05 (2).jpeg",
+      "WhatsApp Image 2026-12-04 at 19.46.05 (3).jpeg",
+      "WhatsApp Image 2026-12-04 at 19.46.05 (4).jpeg",
+      "WhatsApp Image 2026-12-04 at 19.46.05.jpeg",
+      "WhatsApp Image 2026-12-04 at 19.46.06.jpeg",
+      "WhatsApp Image 2026-12-04 at 19.46.08 (1).jpeg",
+      "WhatsApp Image 2026-12-04 at 19.46.08 (2).jpeg",
+      "WhatsApp Image 2026-12-04 at 19.46.08.jpeg",
+      "WhatsApp Image 2026-12-04 at 19.47.57.jpeg"
+    ];
+
+    const DEFAULT_CAPTIONS = [
+      "Um registro leve de nós dois.",
+      "Dias bons ficam ainda melhores ao seu lado.",
+      "Sobre ter paz na companhia certa.",
+      "Pequenos momentos que viram memória boa.",
+      "Seu sorriso sempre melhora o meu dia.",
+      "Gratidão por cada passo compartilhado.",
+      "Quando a conversa flui e o tempo passa sem pressa.",
+      "Mais um dia para agradecer a Deus por nós.",
+      "Simplicidade que faz bem.",
+      "Guardo esse dia com muito carinho.",
+      "Companhia que traz calma.",
+      "A gente se entende nos detalhes.",
+      "Que nunca nos falte leveza.",
+      "Caminhando juntos, um dia de cada vez.",
+      "Histórias simples que valem muito.",
+      "Sempre bom estar perto de você, Maria Julia."
+    ];
+
+    const PHOTOS = PHOTO_FILES.map((file, idx) => ({
+      src: encodeURI(`./${FOLDER_NAME}/${file}`),
+      defaultCaption: DEFAULT_CAPTIONS[idx] || "Nosso registro."
+    }));
+
+    // 2. Reflexões diárias autorais com referências bíblicas (sem texto protegido)
+    const DAILY_NOTES = [
+      {
+        text: "Caminhar acompanhado torna a jornada mais firme, porque quando um cansa, o outro ajuda a levantar.",
+        ref: "Inspirado em Eclesiastes 4:9-10"
+      },
+      {
+        text: "O cuidado verdadeiro se mostra na paciência do dia a dia, na gentileza das palavras e na escolha diária de fazer o bem.",
+        ref: "Inspirado em 1 Coríntios 13:4-7"
+      },
+      {
+        text: "Quando entregamos nossos planos nas mãos de Deus, cada etapa ganha propósito e serenidade.",
+        ref: "Inspirado em Provérbios 16:3"
+      },
+      {
+        text: "Que a bondade e a fidelidade sejam sempre a base da nossa história, guiando nossas escolhas.",
+        ref: "Inspirado em Provérbios 3:3"
+      },
+      {
+        text: "Olhar para trás e ver o cuidado de Deus nos detalhes nos enche o coração de alegria e gratidão.",
+        ref: "Inspirado em Salmos 126:3"
+      },
+      {
+        text: "Onde existe respeito, oração e disposição para ouvir, a paz encontra morada.",
+        ref: "Inspirado em Colossenses 3:14-15"
+      },
+      {
+        text: "Maria Julia, que hoje o seu dia seja leve e protegido, e que você sinta o quanto é querida.",
+        ref: "Lembrete diário • Jacim"
+      },
+      {
+        text: "A verdadeira força de um relacionamento está em construir tudo sobre a rocha da fé e da sinceridade.",
+        ref: "Inspirado em Mateus 7:24-25"
+      },
+      {
+        text: "Mesmo na correria da rotina, parar um instante para agradecer pela sua vida renova minhas energias.",
+        ref: "Inspirado em Filipenses 1:3"
+      },
+      {
+        text: "Que a sabedoria venha do alto para nos ensinar a cuidar um do outro com mansidão e alegria.",
+        ref: "Inspirado em Tiago 3:17"
+      }
+    ];
+
+    // 3. Data de início: 05 de outubro de 2026 às 23:56:00 (-03:00)
+    const START_DATE = new Date("2026-10-05T23:56:00-03:00");
+
+    function updateHeaderDate() {
+      const now = new Date();
+      const formatted = now.toLocaleDateString("pt-BR", {
+        weekday: "long",
+        day: "numeric",
+        month: "long"
+      });
+      document.getElementById("todayLabel").textContent = formatted;
+
+      const hour = now.getHours();
+      let greet = "Bom dia, Maria Julia";
+      if (hour >= 12 && hour < 18) greet = "Boa tarde, Maria Julia";
+      else if (hour >= 18 || hour < 5) greet = "Boa noite, Maria Julia";
+      document.getElementById("greetingTag").textContent = greet;
+    }
+
+    function updateTimer() {
+      const now = new Date();
+      let diffMs = now - START_DATE;
+      if (diffMs < 0) diffMs = 0;
+
+      const totalSeconds = Math.floor(diffMs / 1000);
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      document.getElementById("tDays").textContent = days;
+      document.getElementById("tHours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("tMinutes").textContent = String(minutes).padStart(2, "0");
+      document.getElementById("tSeconds").textContent = String(seconds).padStart(2, "0");
+
+      // Cálculo sincronizado do próximo dia 5 às 23:56
+      let targetYear = now.getFullYear();
+      let targetMonth = now.getMonth();
+      let nextFifth = new Date(targetYear, targetMonth, 5, 23, 56, 0);
+
+      if (now >= nextFifth) {
+        targetMonth += 1;
+        if (targetMonth > 11) {
+          targetMonth = 0;
+          targetYear += 1;
+        }
+        nextFifth = new Date(targetYear, targetMonth, 5, 23, 56, 0);
+      }
+
+      const monthsCompleted =
+        (nextFifth.getFullYear() - START_DATE.getFullYear()) * 12 +
+        (nextFifth.getMonth() - START_DATE.getMonth());
+
+      const remMs = nextFifth - now;
+      const remDays = Math.floor(remMs / 86400000);
+      const remHours = Math.floor((remMs % 86400000) / 3600000);
+      const remMins = Math.floor((remMs % 3600000) / 60000);
+
+      const labelEl = document.getElementById("milestoneLabel");
+      const countEl = document.getElementById("milestoneCountdown");
+
+      if (monthsCompleted > 0) {
+        const unit = monthsCompleted === 1 ? "mês" : "meses";
+        labelEl.textContent = `Rumo aos ${monthsCompleted} ${unit} (dia 5, às 23:56):`;
+      } else {
+        labelEl.textContent = "Próximo dia 5 (23:56):";
+      }
+
+      if (remDays === 0 && remHours === 0) {
+        countEl.textContent = `Faltam ${remMins} min`;
+      } else if (remDays === 0) {
+        countEl.textContent = `Faltam ${remHours}h e ${remMins}min`;
+      } else {
+        const dText = remDays === 1 ? "1 dia" : `${remDays} dias`;
+        countEl.textContent = `Faltam ${dText}, ${remHours}h e ${remMins}min`;
+      }
+    }
+
+    // 4. Notas diárias sincronizadas pelo dia do ano
+    const dayOfYear = Math.floor((new Date() - new Date(new Date().getFullYear(), 0, 0)) / 86400000);
+    let quoteIndex = dayOfYear % DAILY_NOTES.length;
+
+    function renderQuote() {
+      const item = DAILY_NOTES[quoteIndex];
+      document.getElementById("dailyQuoteText").textContent = `“${item.text}”`;
+      document.getElementById("dailyQuoteRef").textContent = item.ref;
+    }
+
+    document.getElementById("prevQuote").addEventListener("click", () => {
+      quoteIndex = (quoteIndex - 1 + DAILY_NOTES.length) % DAILY_NOTES.length;
+      renderQuote();
+    });
+
+    document.getElementById("nextQuote").addEventListener("click", () => {
+      quoteIndex = (quoteIndex + 1) % DAILY_NOTES.length;
+      renderQuote();
+    });
+
+    // 5. Notas personalizadas por foto (salvas no dispositivo)
+    function getSavedNotes() {
+      try {
+        return JSON.parse(localStorage.getItem("jm_photo_notes") || "{}");
+      } catch {
+        return {};
+      }
+    }
+
+    function savePhotoNote(idx, text) {
+      const notes = getSavedNotes();
+      notes[idx] = text.trim();
+      localStorage.setItem("jm_photo_notes", JSON.stringify(notes));
+      renderGallery();
+    }
+
+    function getCaption(idx) {
+      const notes = getSavedNotes();
+      return notes[idx] || PHOTOS[idx].defaultCaption;
+    }
+
+    // 6. Renderização do Carrossel e do Álbum
+    let currentSlide = 0;
+    const track = document.getElementById("carouselTrack");
+    const dotsContainer = document.getElementById("carouselDots");
+    const albumGrid = document.getElementById("albumGrid");
+
+    function renderGallery() {
+      track.innerHTML = "";
+      dotsContainer.innerHTML = "";
+      albumGrid.innerHTML = "";
+
+      PHOTOS.forEach((photo, idx) => {
+        const caption = getCaption(idx);
+
+        // Slide do carrossel
+        const slide = document.createElement("div");
+        slide.className = "carousel-slide";
+        slide.innerHTML = `
+          <img src="${photo.src}" alt="${caption}" loading="${idx < 2 ? "eager" : "lazy"}" />
+          <div class="carousel-caption-bar">
+            <span class="carousel-caption-text">${caption}</span>
+          </div>
+        `;
+        slide.addEventListener("click", () => openLightbox(idx));
+        track.appendChild(slide);
+
+        // Dot do carrossel
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = `dot ${idx === currentSlide ? "active" : ""}`;
+        dot.setAttribute("aria-label", `Ir para foto ${idx + 1}`);
+        dot.addEventListener("click", () => goToSlide(idx));
+        dotsContainer.appendChild(dot);
+
+        // Item do Álbum
+        const card = document.createElement("div");
+        card.className = "album-item";
+        card.innerHTML = `<img src="${photo.src}" alt="${caption}" loading="lazy" />`;
+        card.addEventListener("click", () => openLightbox(idx));
+        albumGrid.appendChild(card);
+      });
+    }
+
+    function goToSlide(idx) {
+      currentSlide = (idx + PHOTOS.length) % PHOTOS.length;
+      const slideWidth = track.clientWidth;
+      track.scrollTo({ left: slideWidth * currentSlide, behavior: "smooth" });
+      updateDots();
+    }
+
+    function updateDots() {
+      const dots = dotsContainer.querySelectorAll(".dot");
+      dots.forEach((d, i) => d.classList.toggle("active", i === currentSlide));
+    }
+
+    track.addEventListener("scroll", () => {
+      if (!track.clientWidth) return;
+      const idx = Math.round(track.scrollLeft / track.clientWidth);
+      if (idx !== currentSlide && idx >= 0 && idx < PHOTOS.length) {
+        currentSlide = idx;
+        updateDots();
+      }
+    });
+
+    document.getElementById("carPrev").addEventListener("click", () => goToSlide(currentSlide - 1));
+    document.getElementById("carNext").addEventListener("click", () => goToSlide(currentSlide + 1));
+
+    // Avanço suave automático no carrossel (pausa ao tocar)
+    let autoSlide = setInterval(() => goToSlide(currentSlide + 1), 6500);
+    track.addEventListener("touchstart", () => clearInterval(autoSlide), { passive: true });
+
+    // 7. Lightbox com edição de legenda
+    let lbIndex = 0;
+    const lightbox = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lbImg");
+    const lbNoteInput = document.getElementById("lbNoteInput");
+
+    function openLightbox(idx) {
+      lbIndex = (idx + PHOTOS.length) % PHOTOS.length;
+      lbImg.src = PHOTOS[lbIndex].src;
+      lbNoteInput.value = getCaption(lbIndex);
+      lightbox.classList.add("open");
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+    }
+
+    lbNoteInput.addEventListener("change", () => {
+      savePhotoNote(lbIndex, lbNoteInput.value);
+    });
+
+    document.getElementById("lbPrev").addEventListener("click", () => openLightbox(lbIndex - 1));
+    document.getElementById("lbNext").addEventListener("click", () => openLightbox(lbIndex + 1));
+    document.getElementById("lbClose").addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    // 8. Áudio discreto (toca ./dois-rios.mp3 ou acorde instrumental suave se ausente)
+    const audioEl = document.getElementById("bgAudio");
+    const audioBtn = document.getElementById("audioBtn");
+    const audioText = document.getElementById("audioText");
+    let isPlaying = false;
+    let synthCtx = null;
+    let synthTimer = null;
+
+    function startFallbackSynth() {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      synthCtx = new AudioCtx();
+      const chords = [
+        [261.63, 329.63, 392.0],
+        [220.0, 261.63, 329.63],
+        [174.61, 220.0, 261.63],
+        [196.0, 246.94, 293.66]
+      ];
+      let step = 0;
+      const playChord = () => {
+        if (!synthCtx) return;
+        const now = synthCtx.currentTime;
+        chords[step % chords.length].forEach((freq) => {
+          const osc = synthCtx.createOscillator();
+          const gain = synthCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(0.018, now + 0.8);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 3.6);
+          osc.connect(gain);
+          gain.connect(synthCtx.destination);
+          osc.start(now);
+          osc.stop(now + 3.8);
+        });
+        step++;
+      };
+      playChord();
+      synthTimer = setInterval(playChord, 4000);
+    }
+
+    function stopFallbackSynth() {
+      if (synthTimer) clearInterval(synthTimer);
+      if (synthCtx) {
+        synthCtx.close();
+        synthCtx = null;
+      }
+    }
+
+    audioBtn.addEventListener("click", async () => {
+      if (!isPlaying) {
+        try {
+          await audioEl.play();
+        } catch {
+          startFallbackSynth();
+        }
+        isPlaying = true;
+        audioBtn.classList.add("active");
+        audioText.textContent = "Pausar";
+      } else {
+        audioEl.pause();
+        stopFallbackSynth();
+        isPlaying = false;
+        audioBtn.classList.remove("active");
+        audioText.textContent = "Som";
+      }
+    });
+
+    // 9. Tema Claro / Escuro
+    const themeBtn = document.getElementById("themeBtn");
+    const themeMeta = document.getElementById("themeColorMeta");
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      localStorage.setItem("jm_theme", theme);
+      themeMeta.setAttribute("content", theme === "dark" ? "#141413" : "#F7F5F0");
+    }
+
+    const savedTheme = localStorage.getItem("jm_theme") || "light";
+    applyTheme(savedTheme);
+
+    themeBtn.addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+    });
+
+    // 10. PWA Manifest Dinâmico & Instalação na Tela Inicial
+    const manifestObj = {
+      name: "Jacim & Maju",
+      short_name: "Jacim & Maju",
+      start_url: ".",
+      display: "standalone",
+      background_color: "#F7F5F0",
+      theme_color: "#F7F5F0",
+      icons: [
+        {
+          src: "data:image/svg+xml;utf8," + encodeURIComponent(
+            `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+              <rect width="512" height="512" rx="112" fill="#F7F5F0"/>
+              <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-family="Georgia, serif" font-size="130" fill="#7A6348">J &amp; M</text>
+            </svg>`
+          ),
+          sizes: "512x512",
+          type: "image/svg+xml"
+        }
+      ]
+    };
+
+    const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+    const manifestLink = document.createElement("link");
+    manifestLink.rel = "manifest";
+    manifestLink.href = URL.createObjectURL(manifestBlob);
+    document.head.appendChild(manifestLink);
+
+    let deferredPrompt = null;
+    const installBtn = document.getElementById("installBtn");
+    const installHint = document.getElementById("installHint");
+    const installHintText = document.getElementById("installHintText");
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+    });
+
+    installBtn.addEventListener("click", async () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+      } else {
+        const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+        installHintText.textContent = isIOS
+          ? "No Safari, toque no ícone de Compartilhar e escolha 'Adicionar à Tela de Início'."
+          : "Abra o menu do navegador (⋮) e toque em 'Adicionar à tela inicial' ou 'Instalar aplicativo'.";
+        installHint.classList.add("show");
+      }
+    });
+
+    document.getElementById("closeHintBtn").addEventListener("click", () => {
+      installHint.classList.remove("show");
+    });
+
+    // Inicialização
+    updateHeaderDate();
+    renderQuote();
+    renderGallery();
+    updateTimer();
+    setInterval(updateTimer, 1000);
+  </script>
+</body>
+</html>
